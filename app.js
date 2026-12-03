@@ -31,8 +31,13 @@ app.use(session({
   proxy: true,
   resave: true,
   saveUninitialized: true,
-  store: MongoStore.create({mongoUrl: 'mongodb://localhost/tc2026'})
+  store: MongoStore.create({mongoUrl: 'mongodb://127.0.0.1:27017/tc2026'})
 }));
+
+app.use(function(req,res,next){
+  req.session.counter = req.session.counter + 1 || 1;
+  next();
+})
 
 
 app.use('/', indexRouter);
